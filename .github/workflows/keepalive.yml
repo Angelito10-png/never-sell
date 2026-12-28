@@ -1,0 +1,22 @@
+name: Keep the leaderboard awake
+# Free Supabase projects pause after about a week without traffic. One small read a day keeps the board on.
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+permissions:
+  actions: write # only to keep this schedule switched on: GitHub stops schedules after 60 days without commits
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read today's board
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 --retry-all-errors --max-time 30 -X POST \
+            -H "apikey: sb_publishable_9471nmMrULpYPdD2GZ61vQ_J1tY79kt" -H "Content-Type: application/json" \
+            -d "{\"p_day\":\"$(date -u +%F)\"}" https://kmihzufatnrndnnwxlpg.supabase.co/rest/v1/rpc/daily_board
+      - name: Keep this schedule switched on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/keepalive.yml/enable" || echo "Could not re-enable (not critical)"

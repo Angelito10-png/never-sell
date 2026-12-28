@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8"><title>Never Sell: τα νούμερα</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="icon.png?v=candle">
+<style>
+:root{color-scheme:dark;--page:#0b0e14;--card:#121824;--line:#263147;--ink:#eef2f8;--dim:#98a4ba;--bar:#338ced}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px;display:grid;gap:16px}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:0}p{margin:0}.dim{color:var(--dim);font-size:14px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 16px;min-height:44px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:#0b0e14;border-color:var(--ink)}
+:focus-visible{outline:2px solid #ffc04d;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:700px){.tiles{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.tile b{display:block;font-size:32px;font-weight:600;line-height:1.2}
+.all{display:grid;gap:16px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.days{display:flex;align-items:flex-end;height:150px;border-bottom:1px solid var(--line)}
+.days div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.days i{width:calc(100% - 2px);max-width:24px;background:var(--bar);border-radius:4px 4px 0 0}
+.days span{font-size:12px}
+.days div:hover i,.bars>div:hover i{filter:brightness(1.25)}
+.ends{display:flex;justify-content:space-between}
+.bars{display:grid;gap:10px}
+.bars>div{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:10px;align-items:center;font-size:14px}
+.bars .t{display:flex;align-items:center;gap:8px;min-width:0}.bars i{height:16px;background:var(--bar);border-radius:0 4px 4px 0;flex:none}
+#tip{position:fixed;z-index:2;background:#eef2f8;color:#0b0e14;padding:6px 10px;border-radius:6px;font-size:13px;pointer-events:none;white-space:nowrap}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}summary{cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Never Sell: τα νούμερα</h1><p class="dim" id="when"></p></div><div class="row" id="span"></div></header>
+<form id="ask" class="card" hidden><p>Γράψε το κλειδί σου για να δεις τα νούμερα.</p><div class="row"><input id="key" type="password" autocomplete="off" aria-label="Κλειδί" size="28"><button>Άνοιγμα</button></div><p id="note" class="dim"></p></form>
+<div id="all" class="all" hidden></div>
+</main>
+<div id="tip" hidden></div>
+<script src="stats.js"></script>
+</body>
+</html>
