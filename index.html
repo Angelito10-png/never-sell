@@ -84,7 +84,7 @@ p{max-width:68em;font-size:clamp(9px,1.2vw,12px);line-height:1.9}
 #over #close{color:var(--ink);width:min(100%,460px);display:grid;gap:.5em}#close .meter{height:8px;width:100%}#over.duel #quote,#close:not(:empty)~#quote,#over.first #close{display:none!important}
 #over #joke{text-wrap:balance;color:#8391a8;font-size:max(8px,.67em)}
 #over p:empty,#notes:empty{display:none}
-#over .go,#aim,#over .links,#over .pair,#over .board{width:min(100%,460px)}
+#over .go,#aim,#over #tomorrow,#over .links,#over .pair,#over .board{width:min(100%,460px)}
 #aim{display:flex;align-items:center;gap:1em;padding:.7em .9em;background:#1d2738;box-shadow:0 4px 0 #0c1220;text-align:left;line-height:1.3;font-size:1em}
 #aim[hidden]{display:none}
 #aim:hover{background:#2a3850}
@@ -110,7 +110,7 @@ p{max-width:68em;font-size:clamp(9px,1.2vw,12px);line-height:1.9}
 #start h1{margin-top:auto}
 #start .cred{margin-bottom:auto}
 #start h1{font-size:clamp(34px,min(6vw,12vh),124px);line-height:1.08}
-#start .go,#over .go,.menu,#aim,#over .links,#over .pair,#over .board{width:clamp(320px,30vw,620px)}
+#start .go,#over .go,.menu,#aim,#over #tomorrow,#over .links,#over .pair,#over .board{width:clamp(320px,30vw,620px)}
 #over{gap:clamp(7px,1.5vh,18px);font-size:clamp(12px,min(1vw,1.8vh),22px)}
 #over .links{margin:-4px 0}
 #over #nums{justify-content:flex-start}
@@ -285,7 +285,7 @@ background:linear-gradient(90deg,#3a2a10 calc(var(--part)*100%),#141a26 0);borde
 #medals{right:auto;left:max(10px,env(safe-area-inset-left))}
 #start h1 br{display:none}
 #start h1{font-size:clamp(24px,8.6vw,60px)}
-#start .go,#over .go,#aim,#over .links,#over .pair,.menu{width:min(100%,520px)}
+#start .go,#over .go,#aim,#over #tomorrow,#over .links,#over .pair,.menu{width:min(100%,520px)}
 #start .go,#over .go{min-height:60px;font-size:18px}
 .menu{font-size:clamp(12px,3.1vw,16px)}
 #tools{left:max(10px,env(safe-area-inset-left));flex-wrap:wrap;justify-content:flex-end;pointer-events:none}
@@ -340,7 +340,7 @@ body:not(.new) #start .cred{line-height:1.5}
 #start>*,#over>*{max-width:44vw}
 #start h1{font-size:24px}
 #start h1 br,#start .go small,.big .view,.big .pic,.big .past,.big small+small{display:none}
-#start .go,#over .go,#aim,#over .links,#over .pair,.menu{width:44vw}
+#start .go,#over .go,#aim,#over #tomorrow,#over .links,#over .pair,.menu{width:44vw}
 #start .go,#over .go{min-height:44px;padding:8px;font-size:14px}
 #made b{font-size:3.2em}
 #over #quote{display:none}
@@ -353,6 +353,13 @@ body:not(.new) #start .cred{line-height:1.5}
 #status,.links button{font-size:7px}
 #hodlPad,.touch #powerPad.button{width:88px;height:88px}
 }
+#tomorrow{display:flex;align-items:center;gap:1em;padding:.6em .9em;background:#141a26e6;text-align:left;font-size:max(8px,.8em);line-height:1.5}
+#tomorrow[hidden]{display:none}#tomorrow canvas{width:2.6em;height:auto;flex:none}#tomorrow>span{display:grid;gap:.35em;flex:1}
+#tomorrow b{font-weight:400;color:#ffd257}#tomorrow small{font-size:max(7px,.8em);color:#9fb0cc}
+#tomorrow .days{display:flex;gap:4px}#tomorrow .days i{flex:1;height:5px;background:#2a3346}#tomorrow .days .did{background:#26d07c}#tomorrow .days .now{background:#ffd257}
+#over.first #tomorrow{order:3}
+@media (max-aspect-ratio:4/5) and (max-height:720px){#over:not(.first) #tomorrow{padding:.5em .8em}#over:not(.first) #tomorrow canvas{width:1.6em}#over:not(.first) #tomorrow>span{display:flex;flex-wrap:wrap;justify-content:space-between}#over:not(.first) #tomorrow .days,#over:not(.first) #notes:has(p+p)~#tomorrow{display:none}}
+@media (max-height:480px) and (orientation:landscape){#over #tomorrow{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:30px;width:auto;min-width:230px}}
 #hook,#toSync2{display:none}
 .new .menu,.new #medals,.new #tools #purse,.new #start:not([hidden])~#tools #toGift{display:none}
 .new #start{justify-content:center}
@@ -415,6 +422,7 @@ body:not(.new) #start .cred{line-height:1.5}
 <button class="go" id="again"><span id="againText"></span><small id="enter" data-t="enter"></small></button>
 <div class="pair ui"><button class="alt" id="toMenu"><svg viewBox="0 0 11 10" aria-hidden="true"><path d="M5 0h1v1h1v1h1v1h1v1h1v1h1v1h-2v4h-2v-3h-3v3h-2v-4h-2v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1z"/></svg><span data-t="menu"></span></button><button class="alt" id="toX" data-t="shareX" hidden></button></div>
 <button id="aim" class="ui" hidden></button>
+<button id="tomorrow" class="ui" hidden></button>
 <div class="links ui"><button id="toShop2" data-t="shop"></button><button id="toHeroes2" data-t="heroes"></button><button id="toDuel2" data-t="duelShort"></button><button id="toCard" data-t="cardShort"></button></div>
 <p id="joke" data-t="joke"></p>
 </section>
@@ -430,7 +438,7 @@ body:not(.new) #start .cred{line-height:1.5}
 <button id="skip" data-t="skip" hidden></button><button id="mute" data-t="sound"></button>
 </div>
 </div>
-<script src="home.js?v=20261228za"></script>
-<script src="game.js?v=20261228za"></script>
+<script src="home.js?v=20261229a"></script>
+<script src="game.js?v=20261229a"></script>
 </body>
 </html>
