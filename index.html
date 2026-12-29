@@ -205,6 +205,18 @@ a.alt{display:inline-flex;align-items:center;text-decoration:none}
 #hold{padding:.7em .5em;background:#0b2a1be6;border:2px solid var(--up);color:#7dffba;font-size:max(8px,1em)}
 #offerTime{height:8px;background:#1b2333}
 #offerBar{height:100%;background:var(--up)}
+#dip{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:12px;background:#05070b8c;text-align:center;font-size:clamp(9px,.95vw,17px)}
+#dip[hidden],#dip [hidden]{display:none}
+#dip .card{display:grid;gap:1.3em;width:min(100%,38em);padding:1.8em 2em;background:#0b0e14f2;border:3px solid #ffd257;animation:dipin .25s steps(5)}
+#dip p{margin:0;line-height:1.7;color:#c8d3e6}#dipHead{font-weight:400;font-size:2.1em;color:#ffd257}
+#dip .go{min-height:52px;font-size:1.6em;padding:.8em}#dip .go small{display:flex;justify-content:center;align-items:center;gap:1em;font-size:.65em}#dip i{font-style:normal}
+#dip kbd{font:inherit;padding:.25em .45em;background:#04130b;color:#7dffba}#dipNo kbd{background:#2a3346;color:#c8d3e6}
+#dipNo{min-height:44px;font-size:1em}#dip .time{height:8px;background:#1b2333}#dipBar{height:100%;background:var(--up)}
+#dip #dipHave{color:#ffc04d}#dip #dipTop{color:#8391a8;font-size:max(8px,.85em)}
+@keyframes dipin{from{transform:translateY(30px);opacity:0}}
+@media (max-aspect-ratio:4/5){#dip{font-size:clamp(9px,2.7vw,16px)}}
+@media (max-height:480px) and (orientation:landscape){#dip{font-size:8px}#dip .card{gap:.9em;padding:1em 1.6em;width:44em}#dip .go{min-height:44px;padding:.5em}}
+@media (prefers-reduced-motion:reduce){#dip .card{animation:none}}
 @keyframes blink{from{background:#ff4d5e}to{background:#ff8a4a}}
 @media (max-aspect-ratio:4/5){#offer{top:178px}#offer.teach{top:190px}}
 @media (max-aspect-ratio:4/5) and (max-height:640px){#offer.teach{transform:scale(.8)}}
@@ -434,11 +446,12 @@ body:not(.new) #start .cred{line-height:1.5}
 <button id="powerPad" tabindex="-1" hidden><span id="powerName"></span><b id="powerKey"></b></button>
 </div>
 <div id="offer" hidden><button id="take" tabindex="-1"><span id="lure"></span><span id="deal"><b id="bribe"></b><b id="sellKey">Q</b></span></button><div id="offerTime"><div id="offerBar"></div></div><span id="hold"></span></div>
+<div id="dip" class="ui" role="dialog" aria-labelledby="dipHead" hidden><div class="card"><b id="dipHead" data-t="dipHead"></b><p data-t="dipText"></p><button class="go" id="dipGo"><span data-t="dipGo"></span><small><i id="dipCost"></i><kbd id="dipKey">SPACE</kbd></small></button><p id="dipHave"></p><div class="time"><div id="dipBar"></div></div><button class="alt" id="dipNo"><span data-t="dipNo"></span> <kbd id="dipEsc">ESC</kbd></button><p id="dipTop"></p></div></div>
 <div id="tools"><button id="toGift"></button><button id="purse"><canvas id="coin" width="11" height="11"></canvas><span id="coins"></span></button>
 <button id="skip" data-t="skip" hidden></button><button id="mute" data-t="sound"></button>
 </div>
 </div>
-<script src="home.js?v=20261229a"></script>
-<script src="game.js?v=20261229a"></script>
+<script src="home.js?v=20261230a"></script>
+<script src="game.js?v=20261230a"></script>
 </body>
 </html>
